@@ -10,8 +10,8 @@ public class Biblioteca {
     private final Map<Integer, Libro> libros = new LinkedHashMap<>();
     private int siguienteId = 1;
 
-    public Libro agregar(String titulo, String autor) {
-        Libro libro = new Libro(siguienteId, validar(titulo), validar(autor), null);
+    public Libro agregar(String titulo, String autor, String genero) {
+        Libro libro = new Libro(siguienteId, validar(titulo), validar(autor), validar(genero), null);
         libros.put(siguienteId++, libro);
         return libro;
     }
@@ -30,18 +30,18 @@ public class Biblioteca {
         }
         return resultados;
     }
-    
+
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
         if (libro == null || !libro.disponible()) return false;
-        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), validar(persona)));
+        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), libro.genero(), validar(persona)));
         return true;
     }
 
     public boolean devolver(int id) {
         Libro libro = libros.get(id);
         if (libro == null || libro.disponible()) return false;
-        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), null));
+        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), libro.genero(), null));
         return true;
     }
 
