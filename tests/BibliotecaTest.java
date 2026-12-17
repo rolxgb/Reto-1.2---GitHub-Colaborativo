@@ -26,6 +26,18 @@ public class BibliotecaTest {
         boolean invalido = false;
         try { b.agregar(" ", "Autor"); } catch (IllegalArgumentException ex) { invalido = true; }
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
+
+        // Pruebas de búsqueda por título (Issue #3)
+        b.agregar("El Quijote", "Cervantes");
+        b.agregar("quijote moderno", "Autor C");
+        comprobar(b.buscarPorTitulo("quijote").size() == 2, "Búsqueda parcial e insensible a mayúsculas");
+        comprobar(b.buscarPorTitulo("Libro B").size() == 1 && b.buscarPorTitulo("Libro B").get(0).id() == c.id(), "Búsqueda por título exacto");
+        comprobar(b.buscarPorTitulo("NoExiste123").isEmpty(), "Búsqueda sin coincidencias");
+
+        boolean busquedaVaciaInvalida = false;
+        try { b.buscarPorTitulo("   "); } catch (IllegalArgumentException ex) { busquedaVaciaInvalida = true; }
+        comprobar(busquedaVaciaInvalida, "Rechazar búsqueda con texto vacío");
+
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
