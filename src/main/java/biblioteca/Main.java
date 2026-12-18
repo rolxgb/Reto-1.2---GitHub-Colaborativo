@@ -6,8 +6,8 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Biblioteca biblioteca = new Biblioteca();
-        biblioteca.agregar("Don Quijote de la Mancha", "Miguel de Cervantes");
-        biblioteca.agregar("La metamorfosis", "Franz Kafka");
+        biblioteca.agregar("Don Quijote de la Mancha", "Miguel de Cervantes", "Novela");
+        biblioteca.agregar("La metamorfosis", "Franz Kafka", "Ficción");
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
                 System.out.println("\n=== Biblioteca-FP v1.0 ===");
@@ -21,13 +21,14 @@ public class Main {
                             if (biblioteca.listar().isEmpty()) System.out.println("Catálogo vacío.");
                             for (Libro libro : biblioteca.listar()) {
                                 String estado = libro.disponible() ? "Disponible" : "Prestado a " + libro.prestatario();
-                                System.out.printf("%d | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), estado);
+                                System.out.printf("%d | %s | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), libro.genero(), estado);
                             }
                         }
                         case "2" -> {
                             String titulo = leer(entrada, "Título: ");
                             String autor = leer(entrada, "Autor: ");
-                            Libro libro = biblioteca.agregar(titulo, autor);
+                            String genero = leer(entrada, "Género: ");
+                            Libro libro = biblioteca.agregar(titulo, autor, genero);
                             System.out.println("Libro añadido. ID: " + libro.id());
                         }
                         case "3" -> {
@@ -51,7 +52,7 @@ public class Main {
                             } else {
                                 for (Libro libro : encontrados) {
                                     String estado = libro.disponible() ? "Disponible" : "Prestado a " + libro.prestatario();
-                                    System.out.printf("%d | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), estado);
+                                    System.out.printf("%d | %s | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), libro.genero(), estado);
                                 }
                             }
                         }
