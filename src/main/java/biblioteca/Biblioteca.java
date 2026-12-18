@@ -52,6 +52,24 @@ public class Biblioteca {
         return true;
     }
 
+    public int contarTotal() {
+        return libros.size();
+    }
+
+    public int contarDisponibles() {
+        int disponibles = 0;
+        for (Libro libro : libros.values()) {
+            if (libro.disponible()) {
+                disponibles++;
+            }
+        }
+        return disponibles;
+    }
+
+    public int contarPrestados() {
+        return contarTotal() - contarDisponibles();
+    }
+
     private static String validar(String texto) {
         if (texto == null || texto.isBlank()) {
             throw new IllegalArgumentException("El texto no puede estar vacío.");

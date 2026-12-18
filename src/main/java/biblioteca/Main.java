@@ -11,7 +11,7 @@ public class Main {
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
                 System.out.println("\n=== Biblioteca-FP v1.0 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por título\n0. Salir");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por título\n7. Resumen de préstamos\n0. Salir");
                 System.out.print("Opción: ");
                 if (!entrada.hasNextLine()) return;
                 String opcion = entrada.nextLine().strip();
@@ -55,6 +55,12 @@ public class Main {
                                     System.out.printf("%d | %s | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), libro.genero(), estado);
                                 }
                             }
+                        }
+                        case "7" -> {
+                            int total = biblioteca.contarTotal();
+                            int disponibles = biblioteca.contarDisponibles();
+                            int prestados = biblioteca.contarPrestados();
+                            System.out.printf("Total: %d | Disponibles: %d | Prestados: %d%n", total, disponibles, prestados);
                         }
                         case "0" -> { System.out.println("Hasta pronto."); return; }
                         default -> System.out.println("Opción no válida.");
